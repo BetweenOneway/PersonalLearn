@@ -292,3 +292,25 @@ vector<vector<int>> updateMatrix(vector<vector<int>>& mat)
 
 	return dp542(mat);
 }
+
+//LeetCode #221
+int maximalSquare(vector<vector<char>>& matrix)
+{
+	int nRow = matrix.size();
+	int nCol = matrix.front().size();
+	int max_side = 0;
+
+	vector<vector<int>> dp(nRow + 1, vector<int>(nCol + 1,0));
+	for (int i = 1; i <= nRow; i++)
+	{
+		for (int j = 1; j <= nCol; j++)
+		{
+			if (matrix[i - 1][j - 1] == '1')
+			{
+				dp[i][j] = std::min(dp[i - 1][j - 1], min(dp[i - 1][j], dp[i][j - 1])) + 1;
+			}
+			max_side = std::max(max_side, dp[i][j]);
+		}
+	}
+	return max_side * max_side;
+}

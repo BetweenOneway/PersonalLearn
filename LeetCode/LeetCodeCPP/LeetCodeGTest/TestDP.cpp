@@ -118,3 +118,16 @@ TEST(DP, LeetCode542)
 	actualResult = updateMatrix(mat);
 	CheckResult(expectOutput, actualResult);
 }
+
+TEST(DP, LeetCode221)
+{
+	vector<vector<char>> matrix = { 
+		{'1', '0', '1', '0', '0'},
+		{'1', '0', '1', '1', '1'},
+		{'1', '1', '1', '1', '1'},
+		{'1', '0', '0', '1', '0'} 
+	};
+	int expectResult = 4;
+
+	EXPECT_EQ(expectResult, maximalSquare(matrix));
+}
