@@ -314,3 +314,22 @@ int maximalSquare(vector<vector<char>>& matrix)
 	}
 	return max_side * max_side;
 }
+
+//LeetCode #279
+int numSquares(int n) 
+{
+	vector<int> dp(n + 1,0);
+	for (int i = 1; i <= n; i++)
+	{
+		int minNum = std::numeric_limits<int>::max();
+		for (int j = 1; j * j <= i; j++)
+		{
+			minNum = min(minNum, dp[i - j * j]);
+		}
+
+		//此时的minNum是，拿掉一个数之后的最小个数，所以要加上拿掉的那个数
+		dp[i] = minNum + 1;
+	}
+
+	return dp[n];
+}

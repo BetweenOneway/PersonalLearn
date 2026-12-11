@@ -21,3 +21,6 @@ vector<vector<int>> updateMatrix(vector<vector<int>>& mat);
 
 //LeetCode #221
 int maximalSquare(vector<vector<char>>& matrix);
+
+//LeetCode #279
+int numSquares(int n);

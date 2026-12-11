@@ -131,3 +131,17 @@ TEST(DP, LeetCode221)
 
 	EXPECT_EQ(expectResult, maximalSquare(matrix));
 }
+
+TEST(DP, LeetCode279)
+{
+	int inputNum = 12;
+	int expectResult = 3;
+
+	int actualResult = numSquares(inputNum);
+	EXPECT_EQ(actualResult, expectResult);
+
+	inputNum = 13;
+	expectResult = 2;
+	actualResult = numSquares(inputNum);
+	EXPECT_EQ(actualResult, expectResult);
+}
