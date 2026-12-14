@@ -322,6 +322,7 @@ int numSquares(int n)
 	for (int i = 1; i <= n; i++)
 	{
 		int minNum = std::numeric_limits<int>::max();
+		//枚举到n的平方数
 		for (int j = 1; j * j <= i; j++)
 		{
 			minNum = min(minNum, dp[i - j * j]);
