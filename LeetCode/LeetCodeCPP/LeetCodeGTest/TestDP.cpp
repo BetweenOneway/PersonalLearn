@@ -145,3 +145,28 @@ TEST(DP, LeetCode279)
 	actualResult = numSquares(inputNum);
 	EXPECT_EQ(actualResult, expectResult);
 }
+
+TEST(DP, LeetCode91)
+{
+	string inputString("12");
+	int expectResult = 2;
+
+	int actualResult = numDecodings(inputString);
+
+	EXPECT_EQ(actualResult, expectResult);
+
+	inputString = "226";
+	expectResult = 3;
+
+	actualResult = numDecodings(inputString);
+
+	EXPECT_EQ(actualResult, expectResult);
+
+	inputString = "06";
+	expectResult = 0;
+
+	actualResult = numDecodings(inputString);
+
+	EXPECT_EQ(actualResult, expectResult);
+
+}

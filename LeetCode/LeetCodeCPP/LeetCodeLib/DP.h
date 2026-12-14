@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <string>
 using namespace std;
 
 //LeetCode #70
@@ -24,3 +25,6 @@ int maximalSquare(vector<vector<char>>& matrix);
 
 //LeetCode #279
 int numSquares(int n);
+
+//LeetCode #91
+int numDecodings(string s);

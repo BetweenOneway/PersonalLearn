@@ -334,3 +334,32 @@ int numSquares(int n)
 
 	return dp[n];
 }
+
+// LeetCode #91
+int numDecodings(string s) {
+	int len = s.size();
+	
+	if (len == 0) return 0;
+
+	vector<int> dp(len, 0);
+
+	int prev = s[0] - '0';
+
+	for (int i = 0; i < len; i++)
+	{
+		int cur = s[i] - '0';
+		//单个解析
+		if (cur != 0)
+		{
+			dp[i] += (i>=1?dp[i - 1]:1);
+		}
+		//两个合并解析
+		if (i>0 && prev != 0 && 10 * prev + cur <= 26)
+		{
+			dp[i] += i>1?dp[i - 2]:1;
+		}
+		prev = cur;
+	}
+
+	return dp[len-1];
+}
