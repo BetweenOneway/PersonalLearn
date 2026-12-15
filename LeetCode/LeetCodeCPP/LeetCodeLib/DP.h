@@ -28,3 +28,6 @@ int numSquares(int n);
 
 //LeetCode #91
 int numDecodings(string s);
+
+//LeetCode #139
+bool wordBreak(string s, vector<string>& wordDict);

@@ -168,5 +168,18 @@ TEST(DP, LeetCode91)
 	actualResult = numDecodings(inputString);
 
 	EXPECT_EQ(actualResult, expectResult);
+}
 
+TEST(DP, LeetCode139)
+{
+	string s = "applepenapple";
+	vector<string> wordDict{ "apple", "pen" };
+
+	EXPECT_TRUE(wordBreak(s, wordDict));
+
+	s = "leetcode", wordDict = { "leet", "code" };
+	EXPECT_TRUE(wordBreak(s, wordDict));
+
+	s = "catsandog", wordDict = {"cats", "dog", "sand", "and", "cat"};
+	EXPECT_FALSE(wordBreak(s, wordDict));
 }

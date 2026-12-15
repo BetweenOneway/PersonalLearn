@@ -363,3 +363,28 @@ int numDecodings(string s) {
 
 	return dp[len-1];
 }
+
+//LeetCode #139
+//不要求字典中出现的单词全部都使用，并且字典中的单词可以重复使用。
+bool wordBreak(string s, vector<string>& wordDict)
+{
+	int len = s.length();
+	vector<bool> dp(len + 1, false);
+	dp[0] = true;
+	//在任意位置是否能够截取字典中某一个单词
+	for (int i = 0; i <= len; i++)
+	{
+		for (const string& word : wordDict)
+		{
+			int wordLen = word.length();
+			//不管字典中怎么排序，能进这个if的一定是从短到长的
+			//[pos,pos+count)
+			if (i >= wordLen && s.substr(i-wordLen,wordLen) == word)
+			{
+				dp[i] = dp[i] || dp[i - wordLen];
+			}
+		}
+	}
+
+	return dp[len];
+}
